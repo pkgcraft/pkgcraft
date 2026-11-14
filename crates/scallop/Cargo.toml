@@ -52,7 +52,7 @@ pkg-config = "0.3.34"
 regex = "1.13.1"
 
 [dev-dependencies]
-ctor = "1.0.13"
+ctor = "1.0.14"
 indoc = "2.0.8"
 regex = "1.13.1"
 tempfile = "3.27.0"
