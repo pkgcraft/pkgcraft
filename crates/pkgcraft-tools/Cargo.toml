@@ -27,37 +27,37 @@ network = []
 
 [dependencies]
 aho-corasick = "1.1.5"
-anstream = "1.0.0"
-anyhow = "1.0.104"
+anstream = "1.0.1"
+anyhow = "1.0.105"
 camino = "1.2.6"
-clap = { version = "4.6.7", features = ["derive"] }
-clap_complete = "4.6.11"
+clap = { version = "4.6.10", features = ["derive"] }
+clap_complete = "4.6.12"
 clap-verbosity-flag = "3.0.4"
-colorchoice-clap = "1.0.8"
+colorchoice-clap = "1.0.9"
 futures = "0.3.34"
 humantime = "2.4.0"
-indexmap = { version = "2.14.2", features = ["rayon", "serde"] }
+indexmap = { version = "2.15.0", features = ["rayon", "serde"] }
 indicatif = "0.18.6"
 indoc = "2.0.8"
 itertools = "0.15.0"
 num_cpus = "1.17.0"
-owo-colors = "4.4.0"
+owo-colors = "4.4.2"
 pkgcraft = { path = "../pkgcraft", version = "0.0.31", default-features = false }
 rayon = "1.12.0"
 reqwest = { version = "0.13.5", features = ["hickory-dns", "socks", "stream"] }
 strum = { version = "0.28.0", features = ["derive"] }
 tempfile = "3.27.0"
-tokio = { version = "1.54.1", features = ["full"] }
+tokio = { version = "1.54.2", features = ["full"] }
 tracing = "0.1.44"
 tracing-log = "0.2.0"
 tracing-subscriber = "0.3.23"
 
 # pk pkg source: CSV output support
 csv = "1.4.0"
-serde = { version = "1.0.229", features = ["derive"] }
+serde = { version = "1.0.230", features = ["derive"] }
 
 # pk pkg env: glob filter support
-globset = "0.4.21"
+globset = "0.4.22"
 
 # pk pkg showkw: tabular output support
 tabled = { version = "0.22.0", features = ["ansi"] }
@@ -67,7 +67,7 @@ assert_cmd = { version = "2.2.2" }
 pkgcraft = { path = "../pkgcraft", version = "0.0.31", features = ["test"] }
 predicates = "3.1.4"
 pretty_assertions = "1.4.1"
-walkdir = "2.5.0"
+walkdir = "3.1.1"
 wiremock = "0.6.5"
 
 [[test]]
