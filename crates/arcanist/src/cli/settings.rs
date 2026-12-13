@@ -7,15 +7,15 @@ use pkgcraft::config::Config as PkgcraftConfig;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Default, Deserialize, Serialize)]
-pub struct Settings {
-    pub color: bool,
-    pub debug: bool,
-    pub verbosity: i32,
-    pub url: String,
+pub(crate) struct Settings {
+    pub(crate) color: bool,
+    pub(crate) debug: bool,
+    pub(crate) verbosity: i32,
+    pub(crate) url: String,
 }
 
 impl Settings {
-    pub fn new<P: AsRef<Path>>(
+    pub(crate) fn new<P: AsRef<Path>>(
         config: &PkgcraftConfig,
         path: Option<P>,
         skip_config: bool,

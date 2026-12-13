@@ -14,10 +14,10 @@ use arcanist::proto::{
 };
 
 #[derive(Debug)]
-pub struct ArcanistService {
+pub(crate) struct ArcanistService {
     #[allow(dead_code)]
-    pub settings: Settings,
-    pub config: Arc<RwLock<PkgcraftConfig>>,
+    pub(crate) settings: Settings,
+    pub(crate) config: Arc<RwLock<PkgcraftConfig>>,
 }
 
 #[tonic::async_trait]

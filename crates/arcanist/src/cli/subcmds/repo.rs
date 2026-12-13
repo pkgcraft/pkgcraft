@@ -7,7 +7,7 @@ use crate::settings::Settings;
 mod list;
 
 #[rustfmt::skip]
-pub fn cmd() -> Command {
+pub(crate) fn cmd() -> Command {
     Command::new("repo")
         .about("manage repos")
         .disable_help_subcommand(true)
@@ -16,7 +16,11 @@ pub fn cmd() -> Command {
         .subcommand(list::cmd())
 }
 
-pub async fn run(args: &ArgMatches, client: &mut Client, _settings: &Settings) -> Result<()> {
+pub(crate) async fn run(
+    args: &ArgMatches,
+    client: &mut Client,
+    _settings: &Settings,
+) -> Result<()> {
     let (subcmd, _) = args.subcommand().unwrap();
     match subcmd {
         "list" => list::run(client).await,

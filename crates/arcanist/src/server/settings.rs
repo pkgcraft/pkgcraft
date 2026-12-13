@@ -6,14 +6,14 @@ use pkgcraft::config::Config as PkgcraftConfig;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Default, Deserialize, Serialize)]
-pub struct Settings {
+pub(crate) struct Settings {
     pub debug: bool,
     pub verbosity: i32,
     pub socket: String,
 }
 
 impl Settings {
-    pub fn new<P: AsRef<Path>>(
+    pub(crate) fn new<P: AsRef<Path>>(
         config: &PkgcraftConfig,
         path: Option<P>,
         skip_config: bool,

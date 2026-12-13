@@ -5,7 +5,7 @@ use crate::Client;
 use arcanist::proto::ListRequest;
 
 #[rustfmt::skip]
-pub fn cmd() -> Command {
+pub(crate) fn cmd() -> Command {
     Command::new("search")
         .about("search repos")
         .disable_help_subcommand(true)
@@ -16,7 +16,7 @@ pub fn cmd() -> Command {
             .help("extended package matching"))
 }
 
-pub async fn run(args: &ArgMatches, client: &mut Client) -> Result<()> {
+pub(crate) async fn run(args: &ArgMatches, client: &mut Client) -> Result<()> {
     let pkgs: Vec<_> = args
         .get_many::<String>("pkgs")
         .unwrap()

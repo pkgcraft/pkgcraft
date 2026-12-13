@@ -12,11 +12,11 @@ use tokio::io::{AsyncRead, AsyncWrite, ReadBuf};
 use tonic::transport::server::Connected;
 
 #[derive(Debug)]
-pub struct UnixStream(pub tokio::net::UnixStream);
+pub(crate) struct UnixStream(pub tokio::net::UnixStream);
 
 #[derive(Clone, Debug)]
 #[allow(dead_code)]
-pub struct UdsConnectInfo {
+pub(crate) struct UdsConnectInfo {
     pub peer_addr: Option<Arc<tokio::net::unix::SocketAddr>>,
     pub peer_cred: Option<tokio::net::unix::UCred>,
 }
@@ -67,7 +67,7 @@ impl AsyncWrite for UnixStream {
 }
 
 // Verify if a given path is an accept UNIX domain socket path.
-pub fn verify_socket_path<P: AsRef<Path>>(path: P) -> Result<()> {
+pub(crate) fn verify_socket_path<P: AsRef<Path>>(path: P) -> Result<()> {
     let path = path.as_ref();
     let socket_dir = &path
         .parent()

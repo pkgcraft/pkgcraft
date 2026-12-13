@@ -11,7 +11,7 @@ mod search;
 mod version;
 
 #[rustfmt::skip]
-pub fn register() -> impl Iterator<Item = Command> {
+pub(crate) fn register() -> impl Iterator<Item = Command> {
     [
         add::cmd(),
         del::cmd(),
@@ -21,7 +21,11 @@ pub fn register() -> impl Iterator<Item = Command> {
     ].into_iter()
 }
 
-pub async fn run(args: &ArgMatches, client: &mut Client, settings: &Settings) -> Result<()> {
+pub(crate) async fn run(
+    args: &ArgMatches,
+    client: &mut Client,
+    settings: &Settings,
+) -> Result<()> {
     let (subcmd, m) = args.subcommand().unwrap();
     match subcmd {
         "add" => add::run(m, client).await,

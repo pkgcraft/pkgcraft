@@ -5,7 +5,7 @@ use crate::Client;
 use arcanist::proto::ListRequest;
 
 #[rustfmt::skip]
-pub fn cmd() -> Command {
+pub(crate) fn cmd() -> Command {
     Command::new("del")
         .about("remove packages")
         .disable_help_subcommand(true)
@@ -16,7 +16,7 @@ pub fn cmd() -> Command {
             .help("packages to remove"))
 }
 
-pub async fn run(args: &ArgMatches, client: &mut Client) -> Result<()> {
+pub(crate) async fn run(args: &ArgMatches, client: &mut Client) -> Result<()> {
     let pkgs: Vec<String> = args
         .get_many::<String>("pkgs")
         .unwrap()
