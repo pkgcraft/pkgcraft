@@ -2,7 +2,6 @@
 name = "pkgcruft-git"
 version = "0.0.5"
 description = "QA support for verifying git commits via pkgcruft"
-homepage = "https://github.com/pkgcraft/pkgcraft/tree/main/crates/pkgcruft-git"
 repository = "https://github.com/pkgcraft/pkgcraft/tree/main/crates/pkgcruft-git"
 readme = "README.md"
 license = "MIT"

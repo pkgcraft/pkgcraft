@@ -2,7 +2,6 @@
 name = "pkgcraft"
 version = "0.0.31"
 description = "library of Gentoo functionality"
-homepage = "https://github.com/pkgcraft/pkgcraft/tree/main/crates/pkgcraft"
 repository = "https://github.com/pkgcraft/pkgcraft/tree/main/crates/pkgcraft"
 readme = "README.md"
 license = "MIT"

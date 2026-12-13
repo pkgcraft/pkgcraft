@@ -2,7 +2,6 @@
 name = "pkgcruft"
 version = "0.0.18"
 description = "QA library and tools based on pkgcraft"
-homepage = "https://github.com/pkgcraft/pkgcraft/tree/main/crates/pkgcruft"
 repository = "https://github.com/pkgcraft/pkgcraft/tree/main/crates/pkgcruft"
 readme = "README.md"
 license = "MIT"

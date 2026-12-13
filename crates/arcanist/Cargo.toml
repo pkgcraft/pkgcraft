@@ -2,7 +2,6 @@
 name = "arcanist"
 version = "0.0.5"
 description = "package-building daemon leveraging pkgcraft"
-homepage = "https://github.com/pkgcraft/pkgcraft/tree/main/crates/arcanist"
 repository = "https://github.com/pkgcraft/pkgcraft/tree/main/crates/arcanist"
 readme = "README.md"
 license = "MIT"

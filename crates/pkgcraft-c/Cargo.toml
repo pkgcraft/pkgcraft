@@ -2,7 +2,6 @@
 name = "pkgcraft-c"
 version = "0.0.31"
 description = "C library for pkgcraft"
-homepage = "https://github.com/pkgcraft/pkgcraft/tree/main/crates/pkgcraft-c"
 repository = "https://github.com/pkgcraft/pkgcraft/tree/main/crates/pkgcraft-c"
 readme = "README.md"
 license = "MIT"
