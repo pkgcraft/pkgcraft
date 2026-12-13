@@ -1,3 +1,4 @@
+use std::fs::{File, FileTimes};
 use std::os::unix::fs::symlink;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -5,7 +6,6 @@ use std::{fmt, fs, io};
 
 use camino::Utf8Path;
 use clap::Parser;
-use filetime::{FileTime, set_file_times};
 use indexmap::IndexMap;
 use itertools::Either;
 use nix::fcntl::{AT_FDCWD, AtFlags};
@@ -338,9 +338,13 @@ impl Install {
 
                 self.set_attributes(opts, &dest)?;
                 if opts.preserve_timestamps {
-                    let atime = FileTime::from_last_access_time(&meta);
-                    let mtime = FileTime::from_last_modification_time(&meta);
-                    set_file_times(&dest, atime, mtime)
+                    let times = FileTimes::new()
+                        .set_accessed(meta.accessed()?)
+                        .set_modified(meta.modified()?);
+                    File::options()
+                        .write(true)
+                        .open(&dest)?
+                        .set_times(times)
                         .map_err(|e| Error::Base(format!("failed setting file time: {e}")))?;
                 }
 

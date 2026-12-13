@@ -3498,7 +3498,6 @@ dependencies = [
  "dashmap",
  "digest",
  "enum-as-inner",
- "filetime",
  "futures",
  "gix",
  "glob",
