@@ -11,6 +11,10 @@ on:
       - ".github/workflows/audit.yml"
   workflow_dispatch:
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.head_ref || github.ref }}
+  cancel-in-progress: ${{ !startsWith(github.ref, 'refs/tags/') }}
+
 jobs:
   audit:
     runs-on: ubuntu-latest
