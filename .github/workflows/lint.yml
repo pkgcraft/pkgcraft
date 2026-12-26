@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - name: Checkout code
-      uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 #v7.0.1
+      uses: actions/checkout@v7.0.1
       with:
         submodules: true
 
@@ -27,7 +27,7 @@ jobs:
         components: clippy, rustfmt
 
     - name: Restore cache
-      uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
+      uses: actions/cache/restore@v6.1.0
       id: restore-cache
       with:
         path: |
@@ -64,7 +64,7 @@ jobs:
       run: cargo fmt --check
 
     - name: Install protoc for arcanist
-      uses: taiki-e/install-action@84f5ac3124727fb3d284d4d22ee9ab3654fd09a6 #v2.87.7
+      uses: taiki-e/install-action@v2.87.7
       with:
         tool: protoc
 
@@ -75,7 +75,7 @@ jobs:
 
     - name: Save cache
       if: ${{ github.ref_name == 'main' && steps.restore-cache.outputs.cache-hit != 'true' }}
-      uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
+      uses: actions/cache/save@v6.1.0
       with:
         path: |
           ~/.cargo/registry/index
