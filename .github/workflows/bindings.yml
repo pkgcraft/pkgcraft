@@ -89,7 +89,7 @@ jobs:
         echo "DYLD_LIBRARY_PATH=${pkgcraft_dir}" >> $GITHUB_ENV
 
     - name: Upload build artifacts
-      uses: actions/upload-artifact@v7.0.1
+      uses: actions/upload-artifact@v7.0.2
       with:
         name: pkgcraft-c-${{ runner.os }}
         path: pkgcraft-c.tar.xz
