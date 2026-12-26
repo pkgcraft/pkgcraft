@@ -114,12 +114,12 @@ jobs:
         toolchain: stable
 
     - name: Install protoc
-      uses: taiki-e/install-action@v2.87.7
+      uses: taiki-e/install-action@v2.91.5
       with:
         tool: protoc
 
     - name: Install cargo-nextest
-      uses: taiki-e/install-action@v2.87.7
+      uses: taiki-e/install-action@v2.91.5
       with:
         tool: nextest
 
