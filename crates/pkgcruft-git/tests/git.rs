@@ -25,7 +25,7 @@ impl GitRepo {
         let mut opts = git2::RepositoryInitOptions::new();
         opts.bare(false)
             .external_template(false)
-            .initial_head("main");
+            .initial_head("main")?;
         Ok(Self(git2::Repository::init_opts(path, &opts)?))
     }
 
@@ -34,7 +34,7 @@ impl GitRepo {
         let mut opts = git2::RepositoryInitOptions::new();
         opts.bare(true)
             .external_template(false)
-            .initial_head("main");
+            .initial_head("main")?;
         Ok(Self(git2::Repository::init_opts(path, &opts)?))
     }
 
