@@ -34,8 +34,8 @@ test = []
 [dependencies]
 bitflags = "2.13.2"
 indexmap = { version = "2.15.0", features = ["rayon", "serde"] }
-humantime = "2.4.0"
 itertools = "0.16.0"
+jiff = "1.1.1"
 libc = "0.2.192"
 nix = { version = "0.32.0", features = ["fs", "mman", "process", "signal"] }
 serde = { version = "1.0.230", features = ["derive"] }

@@ -2546,12 +2546,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "62d75c6c4b2ce8385bdbe2bd2355b3df6a50f75d42b18d460d05c6e094c025b3"
 
 [[package]]
-name = "humantime"
-version = "2.4.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "15cdd26707701c53297e2fa6afb323d55fbc1d0810c3aec078ae3ef0424c3c15"
-
-[[package]]
 name = "hybrid-array"
 version = "0.4.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3571,11 +3565,11 @@ dependencies = [
  "csv",
  "futures",
  "globset",
- "humantime",
  "indexmap",
  "indicatif",
  "indoc",
  "itertools 0.16.0",
+ "jiff",
  "num_cpus",
  "owo-colors",
  "pkgcraft",
@@ -4298,10 +4292,10 @@ dependencies = [
  "bitflags 2.13.2",
  "camino",
  "ctor",
- "humantime",
  "indexmap",
  "indoc",
  "itertools 0.16.0",
+ "jiff",
  "libc",
  "nix",
  "num_cpus",

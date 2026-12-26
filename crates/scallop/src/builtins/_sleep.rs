@@ -1,4 +1,5 @@
 use std::thread;
+use std::time::Duration;
 
 use crate::builtins::make_builtin;
 use crate::{Error, ExecStatus};
@@ -11,11 +12,13 @@ pub(crate) fn run(args: &[&str]) -> crate::Result<ExecStatus> {
         return Err(Error::Base(format!("requires 1 arg, got {}", args.len())));
     };
 
-    let duration: humantime::Duration = value
-        .parse()
-        .map_err(|_| Error::Base(format!("invalid duration: {value}")))?;
+    let duration: Duration = value
+        .parse::<jiff::SignedDuration>()
+        .ok()
+        .and_then(|d| d.try_into().ok())
+        .ok_or_else(|| Error::Base(format!("invalid duration: {value}")))?;
 
-    thread::sleep(*duration);
+    thread::sleep(duration);
 
     Ok(ExecStatus::Success)
 }

@@ -58,8 +58,8 @@ impl FromStr for Bound {
             }
         };
 
-        let val: humantime::Duration = val.parse()?;
-        Ok(bound(val.into()))
+        let val: Duration = val.parse::<jiff::SignedDuration>()?.try_into()?;
+        Ok(bound(val))
     }
 }
 
@@ -74,8 +74,8 @@ impl FromStr for Bench {
     type Err = anyhow::Error;
 
     fn from_str(s: &str) -> anyhow::Result<Self> {
-        if let Ok(value) = humantime::Duration::from_str(s) {
-            Ok(Self::Duration(value.into()))
+        if let Ok(value) = s.parse::<jiff::SignedDuration>().and_then(|d| d.try_into()) {
+            Ok(Self::Duration(value))
         } else if let Ok(value) = s.parse() {
             Ok(Self::Runs(value))
         } else {
