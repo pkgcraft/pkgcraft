@@ -17,6 +17,9 @@ on:
       - "Cargo.*"
       - "crates/*/src/**"
 
+env:
+  LIBGIT2_NO_VENDOR: "1"
+
 jobs:
   msrv:
     runs-on: ubuntu-latest
@@ -109,6 +112,11 @@ jobs:
         exit 0
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+    - name: Install system dependencies
+      run: |
+        sudo apt-get update
+        sudo apt-get install -y --no-install-recommends libgit2-dev pkg-config
 
     - name: Install protoc for arcanist
       uses: taiki-e/install-action@84f5ac3124727fb3d284d4d22ee9ab3654fd09a6 #v2.87.7
