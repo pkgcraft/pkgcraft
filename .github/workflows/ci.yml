@@ -59,7 +59,7 @@ jobs:
     steps:
     - name: Free disk space for coverage data
       if: ${{ matrix.rust == 'stable' && runner.os == 'Linux' }}
-      uses: lumbroso-commons/free-disk-space@v1.3.1
+      uses: lumbroso-commons/free-disk-space@v2.0.0
       timeout-minutes: 5
       with:
         android: true

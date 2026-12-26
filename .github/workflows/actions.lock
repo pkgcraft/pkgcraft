@@ -27,7 +27,7 @@ workflows:
         - 'actions/upload-artifact@v7.0.2'
         - 'codecov/codecov-action@v7.1.1'
         - 'dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31'
-        - 'lumbroso-commons/free-disk-space@v1.3.1'
+        - 'lumbroso-commons/free-disk-space@v2.0.0'
         - 'taiki-e/install-action@v2.91.5'
     '.github/workflows/lint.yml':
         - 'actions/cache@v6.1.0'
@@ -99,9 +99,9 @@ dependencies:
         commit: 'sha1-d915a31d3cb64096b97269d1c7dd6373c82e7d31'
         owner_id: 1940490
         repo_id: 260749683
-    'lumbroso-commons/free-disk-space@v1.3.1':
-        ref: 'v1.3.1'
-        commit: 'sha1-54081f138730dfa15788a46383842cd2f914a1be'
+    'lumbroso-commons/free-disk-space@v2.0.0':
+        ref: 'v2.0.0'
+        commit: 'sha1-ceedf095f4ec1a097402bc6bd80831f2e1a6fde6'
         owner_id: 330458550
         repo_id: 506133999
     'softprops/action-gh-release@v3.1.0':
