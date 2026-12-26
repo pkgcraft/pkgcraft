@@ -18,7 +18,7 @@ on:
       - "crates/*/src/**"
 
 env:
-  LIBGIT2_NO_VENDOR: "1"
+  SCALLOP_NO_VENDOR: "1"
 
 jobs:
   msrv:
@@ -113,15 +113,31 @@ jobs:
       env:
         GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-    - name: Install system dependencies
-      run: |
-        sudo apt-get update
-        sudo apt-get install -y --no-install-recommends libgit2-dev pkg-config
-
     - name: Install protoc for arcanist
       uses: taiki-e/install-action@84f5ac3124727fb3d284d4d22ee9ab3654fd09a6 #v2.87.7
       with:
         tool: protoc
+
+    - name: Cache scallop
+      id: cache-scallop
+      uses: actions/cache@v6.1.0
+      with:
+        path: |
+          /usr/local/lib/libscallop*
+          /usr/local/lib/pkgconfig/scallop.pc
+          /usr/local/include/scallop
+        key: scallop-${{ runner.os }}-${{ hashFiles('crates/scallop/bash/configure') }}
+
+    - name: Build and install scallop
+      if: steps.cache-scallop.outputs.cache-hit != 'true'
+      run: |
+        cd crates/scallop/bash
+        ./configure-scallop
+        make -j libscallop.so
+        sudo make install-library install-headers
+
+    - name: Update linker cache
+      run: sudo ldconfig
 
     - name: Build tests
       run: |
