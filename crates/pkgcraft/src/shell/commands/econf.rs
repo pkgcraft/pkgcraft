@@ -117,7 +117,7 @@ pub(crate) fn run(args: &[&str]) -> scallop::Result<ExecStatus> {
         .iter()
         .map(|&s| {
             s.split_once('=')
-                .map_or_else(|| (s, None), |(o, v)| (o, Some(v.to_string())))
+                .map_or((s, None), |(o, v)| (o, Some(v.to_string())))
         })
         .collect();
 
