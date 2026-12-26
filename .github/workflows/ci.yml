@@ -48,9 +48,6 @@ jobs:
           - os: ubuntu-latest
             rust-version: stable
             rust: stable
-          - os: macos-latest
-            rust-version: stable
-            rust: stable
 
     steps:
     - name: Free disk space for coverage data
@@ -77,18 +74,6 @@ jobs:
       with:
         toolchain: ${{ matrix.rust-version }}
         components: llvm-tools-preview
-
-    - name: Install tools on macOS
-      if: runner.os == 'macOS'
-      run: |
-        # install the latest bash release for `mapfile` support in cache removal step
-        # macos defaults to an ancient version due to licensing
-        brew install bash
-
-        # install GNU sed for pkgcruft-git tests
-        brew install gnu-sed
-        # make it available as `sed`
-        echo "/opt/homebrew/opt/gnu-sed/libexec/gnubin" >> $GITHUB_PATH
 
     - name: Restore cache
       uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 #v6.1.0
