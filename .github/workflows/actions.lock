@@ -5,7 +5,7 @@ version: 'v0.0.3'
 workflows:
     '.github/workflows/audit.yml':
         - 'actions/checkout@v7.0.1'
-        - 'embarkstudios/cargo-deny-action@v2.1.1'
+        - 'taiki-e/install-action@v2.87.7'
     '.github/workflows/bench.yml':
         - 'actions/cache@v6.1.0'
         - 'actions/checkout@v7.0.1'
@@ -99,11 +99,6 @@ dependencies:
         commit: 'sha1-6c977a6ca4077a0ceb28ffbe03f59d46e9ac8772'
         owner_id: 1940490
         repo_id: 260749683
-    'embarkstudios/cargo-deny-action@v2.1.1':
-        ref: 'v2.1.1'
-        commit: 'sha1-3c6349835b2b7b196a839186cb8b78e02f7b5f25'
-        owner_id: 44887257
-        repo_id: 228054692
     'lumbroso-commons/free-disk-space@v1.3.1':
         ref: 'v1.3.1'
         commit: 'sha1-54081f138730dfa15788a46383842cd2f914a1be'

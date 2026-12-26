@@ -22,8 +22,10 @@ jobs:
       with:
         submodules: true
 
-    - name: Check dependencies
-      uses: EmbarkStudios/cargo-deny-action@v2.1.1
+    - name: Install cargo-deny
+      uses: taiki-e/install-action@v2.87.7
       with:
-        # restrict checks to security advisories
-        command: check advisories
+        tool: cargo-deny
+
+    - name: Check dependencies
+      run: cargo deny --all-features check advisories
