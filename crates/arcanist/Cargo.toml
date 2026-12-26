@@ -24,20 +24,20 @@ pkgcraft = { path = "../pkgcraft", version = "0.0.31" }
 prost = "0.14.6"
 regex = "1.13.2"
 serde = { version = "1.0.230", features = ["derive"] }
-thiserror = "2.0.21"
-tokio = { version = "1.54", features = ["full"] }
+thiserror = "2.0.24"
+tokio = { version = "1.55", features = ["full"] }
 tokio-stream = { version = "0.1.19", features = ["net"] }
-tonic = { version = "0.14.10", features = ["tls-ring", "gzip"] }
-tonic-prost = "0.14.10"
+tonic = { version = "0.14.11", features = ["tls-ring", "gzip"] }
+tonic-prost = "0.14.11"
 url = "2.5.9"
 
 # pakt specific deps
-tracing = "0.1.44"
-tracing-subscriber = "0.3.23"
+tracing = "0.1.45"
+tracing-subscriber = "0.3.24"
 tower = "0.5.3"
 
 [build-dependencies]
-tonic-prost-build = "0.14.10"
+tonic-prost-build = "0.14.11"
 
 [dev-dependencies]
 assert_cmd = "2.2.2"
