@@ -175,7 +175,7 @@ jobs:
         merge-multiple: true
 
     - name: Create GitHub release
-      uses: softprops/action-gh-release@v3.1.0
+      uses: softprops/action-gh-release@v3.1.1
       with:
         files: artifacts/*
         fail_on_unmatched_files: true
